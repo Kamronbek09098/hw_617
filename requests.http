@@ -1,0 +1,156 @@
+POST http://localhost:8000/languages/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "English",
+  "nativeTitle": "English",
+  "shortCode": "en",
+  "isRtl": false
+}
+
+###
+
+GET http://localhost:8000/languages/list
+Authorization: Bearer {{accessToken}}
+
+###
+
+PATCH http://localhost:8000/languages/update/1
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "nativeTitle": "English",
+  "shortCode": "en"
+}
+
+###
+
+POST http://localhost:8000/parts-of-speech/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "languageId": 1,
+  "title": "Noun",
+  "shortTitle": "n.",
+  "description": "A person, place, thing, or idea",
+  "position": 1
+}
+
+###
+
+GET http://localhost:8000/parts-of-speech/list?languageId=1
+Authorization: Bearer {{accessToken}}
+
+###
+
+POST http://localhost:8000/property-categories/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "languageId": 1,
+  "title": "Gender",
+  "description": "Grammatical gender",
+  "isMutuallyExclusive": false,
+  "position": 1
+}
+
+###
+
+POST http://localhost:8000/parts-of-speech/1/property-categories/1
+Authorization: Bearer {{accessToken}}
+
+###
+
+POST http://localhost:8000/properties/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "categoryId": 1,
+  "value": "Feminine",
+  "description": "Feminine grammatical gender",
+  "position": 1
+}
+
+###
+
+GET http://localhost:8000/properties/list?categoryId=1
+Authorization: Bearer {{accessToken}}
+
+###
+
+POST http://localhost:8000/dictionaries/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "title": "English-Uzbek",
+  "description": "English to Uzbek dictionary",
+  "sourceLanguageId": 1,
+  "targetLanguageId": 1,
+  "isActive": true
+}
+
+###
+
+POST http://localhost:8000/words/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "dictionaryId": 1,
+  "partOfSpeechId": 1,
+  "value": "book",
+  "normalizedValue": "book"
+}
+
+###
+
+POST http://localhost:8000/meanings/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "wordId": 1,
+  "shortValue": "kitob",
+  "value": "A written or printed work consisting of pages.",
+  "normalizedValue": "a written or printed work consisting of pages",
+  "cefrLevel": "a1",
+  "position": 1
+}
+
+###
+
+POST http://localhost:8000/examples/create
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "meaningId": 1,
+  "value": "I read a book every week.",
+  "usage": "Everyday use"
+}
+
+###
+
+GET http://localhost:8000/dictionaries/list
+Authorization: Bearer {{accessToken}}
+
+###
+
+GET http://localhost:8000/words/list
+Authorization: Bearer {{accessToken}}
+
+###
+
+GET http://localhost:8000/meanings/list
+Authorization: Bearer {{accessToken}}
+
+###
+
+GET http://localhost:8000/examples/list
+Authorization: Bearer {{accessToken}}
